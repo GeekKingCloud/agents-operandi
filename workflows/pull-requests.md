@@ -21,9 +21,13 @@ Explain the outcome and why it is needed, not merely which files changed. Includ
 - screenshots or equivalent evidence for meaningful visual changes;
 - blockers, unverified surfaces, follow-up work, and whether the pull request should remain draft.
 
+Write it plainly for a reader who wasn't there: what changed and why first, then the evidence. Owner decisions belong in the owner's report, not the pull-request text, so asks aren't scattered.
+
 Do not claim a check passed because it is expected to run in CI. Green generic checks do not replace a required environment, integration, browser, database, or manual proof.
 
 ## Review, update, and hand off
+
+When review is authorized, request it in the same step the pull request opens: one separate request per reviewer naming the exact head, as in [peer review](subagents.md#peer-review). Then let the review process run rather than polling it, and re-request on the new head after a revision.
 
 Use [pull-request-reviews.md](pull-request-reviews.md) when reviewing the accumulated changes and [review-comments.md](review-comments.md) when assessing feedback. After meaningful changes, refresh any stale summary, risk statement, screenshots, and check evidence before claiming readiness.
 

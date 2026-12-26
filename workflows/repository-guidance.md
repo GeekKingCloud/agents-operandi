@@ -19,6 +19,7 @@ The useful pattern in `atoshell`, `g8ldfish`, and `lumber-hack` is not identical
 
 ## Authoring Rules
 
+- Write intent and its reason rather than bare rules, as in [writing guidance](../instructions/skills.md#writing-guidance-skills-and-prompts); merge new lessons into the owning file instead of appending.
 - Put the intended path and authoritative sources near the top.
 - State what a component owns and does not own when boundaries can be confused.
 - Distinguish canonical, generated, provisional, historical, and future-state material.

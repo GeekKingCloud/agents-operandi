@@ -1,6 +1,6 @@
 # Skill Preferences
 
-Use this file when authoring or changing skills, prompts, or harnesses, or resolving a skill-selection or policy question. Routine use of a well-matched skill does not independently trigger this policy read.
+Use this file when authoring or changing skills, prompts, guidance, or harnesses, or resolving a skill-selection or policy question. Routine use of a well-matched skill does not independently trigger this policy read.
 
 ## Default Toolbelt
 
@@ -30,21 +30,27 @@ Do not silently simulate a required reviewer gate or replace it with an improvis
 | Locate a prior coding-agent conversation | `scour` |
 | Pause or transfer unfinished work | Handoff |
 | Resume after interruption, crash, or context loss | Recover |
-| Publish an authorized local change to GitHub | The GitHub publication/yeet workflow |
+| Publish an authorized local change to GitHub | The environment's GitHub publishing procedure |
 | Accessibility, SEO, agent-readiness, security, media, or other specialized work | The matching domain skill |
 
 Use Crucible and Roast proportionally. Task length alone does not justify them. Tell reviewers the real threat model and complexity budget, and reject findings that optimize theoretical completeness at the expense of the user's actual goal.
 
-## Skills, Prompts, and Harnesses
+## Writing Guidance, Skills, and Prompts
+
+Write intent, not rules: what the person wanted, why, and in which situation, so a capable reader can handle cases the text didn't foresee. Keep "never" and "always" for safety, privacy, permission, and approval; elsewhere absolutes overpower judgment.
+
+- Merge a lesson into the best existing home in the highest layer that needs it, dropping what it supersedes and fixing what is stale. Appending, or building machinery for one incident, is how guidance bloats.
+- Distilling means update (stale to current), distil (duplicates, contradictions, bad phrasing; a contradiction resolves to the owner's latest decision), and prioritise (safety, standing decisions, and common tasks first; rare detail last or in a reference). Keep preferences, decisions, safety rules, approval gates, and lessons from real failures with their reason. When unsure, keep it and flag it.
+- Feedback from the owner sets direction; others' feedback is evidence to weigh, not authority over the guidance.
+- Custom skills and layers are temporary: retire one once the platform covers it natively.
 
 Treat changes to skills, prompts, agent policies, evals, and tool wrappers as behavior changes:
 
 - state the behavior or failure mode being changed
 - identify the authoritative source and affected consumers
 - keep wording durable rather than overfitting one transcript or model quirk
-- add or update a regression check when the behavior is important and mechanically testable; do not build a harness merely to test judgment-oriented guidance
-- keep natural-language evals bounded to required clauses, known realistic regressions, and other declared structural checks; do not grow a synonym list or semantic parser in pursuit of arbitrary paraphrase completeness
-- validate that an eval can fail on a realistic negative mutation when practical
+- prove a behavior change by behavior where it matters: an A/B run of old and new text on realistic scenarios ([comparing options](../workflows/verification.md#comparing-options)) in an existing harness, not one built just to test judgment guidance; otherwise review. Pinning wording, or checking that a file or line exists, proves nothing; don't grow a synonym list or semantic parser in pursuit of paraphrase completeness
+- add a mechanical regression check only for an important, mechanically testable invariant, and validate that it can fail on a realistic negative mutation
 - keep generic checks offline and synthetic by default
 - require explicit opt-in for live messages, credentials, production services, cron jobs, or external side effects
 

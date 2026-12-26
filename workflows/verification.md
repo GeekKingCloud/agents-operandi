@@ -4,41 +4,33 @@ Verification turns confidence into evidence.
 
 ## Choose the narrowest meaningful check
 
-Start with the check closest to the changed behavior:
-
-- targeted unit/integration test
-- reproduction script
-- linter/typechecker/formatter
-- build command
-- dry-run or fixture execution
-- config validation
-- health check
-- static link/reference check
-- source-backed manual review
-
-Broaden only when the changed surface is shared, risky, or likely to affect unrelated areas.
+Start with the check closest to the changed behavior: a targeted test, reproduction, linter/typechecker, build, dry-run or fixture run, config validation, health check, static link/reference check, or source-backed manual review. Broaden only when the changed surface is shared, risky, or likely to affect unrelated areas.
 
 ## Verification cadence
 
-Verification has a cost, so match its cadence to the evidence needed. During a coherent implementation batch, prefer the smallest reliable test case, filter, reproduction, or focused check that can falsify the changed behavior. Do not default to an entire test file or suite after every small fix when a narrower check proves the same claim. Use the smallest affected file or group when tighter isolation is unavailable or would be misleading.
+Verification has a cost, so match its cadence to the evidence needed. While working, run the smallest reliable test case, filter, or reproduction that can falsify the changed behavior, not an entire file or suite after every small fix (use the smallest affected file or group when tighter isolation is unavailable or misleading). Accumulate related fixes and run broader intersecting checks once the batch is stable, at an integration, handoff, review, delivery, or risk checkpoint; when a broad run fails, iterate on the failing subset and rerun the broad check once that batch is stable.
 
-Keep logical commit boundaries separate from broad-suite cadence. Accumulate related fixes and run broader intersecting checks once the batch is stable, at a meaningful integration, handoff, review, delivery, or risk checkpoint. When a broad run fails, iterate on the failing subset and rerun the broader check once the affected batch is stable instead of repeating it after every repair.
+Cost doesn't override proof: shared fixtures, cross-cutting behavior, security-sensitive changes, or required final gates may justify earlier or repeated broad runs, and later work that intersects a check's evidence reruns it (only that evidence, not every unrelated check). Run the project-required full gate on the exact PR, merge, or release candidate at its declared milestone, not during diagnosis, and don't push trivial experiments to use hosted CI as a debugging loop. When an interruption is imminent, make an already-authorized safety-checkpoint push first and record the pending proof; finish the gates on resume, before claiming readiness or delivery.
 
-When an interruption is imminent, make an already-authorized safety-checkpoint push first and record pending proof rather than risking the accumulated commits while a broad gate runs. Complete the broader gates on resume before claiming readiness or delivery.
-
-Cost never overrides proof. Shared fixtures, cross-cutting behavior, security-sensitive changes, or repository-required final gates may justify earlier or repeated broad verification. Rerun a check whenever later work intersects the behavior or evidence it established.
-
-Run the project-required full gate on the exact PR, merge, or release candidate at its declared milestone. Do not push trivial experiments merely to use hosted CI as a debugging loop. Later intersecting changes invalidate only the evidence they can affect, not every unrelated check by default.
-
-Selected workflows may offer alternative ways to establish the same claim. Their checklists and gates are not automatically cumulative: identify which procedure owns each material risk and omit overlapping proof. Preserve a repository-required final gate, but run it at the lifecycle milestone where the repository declares it—not during diagnosis or after every local repair merely because a release workflow may apply later.
+Selected workflows may offer alternative ways to establish the same claim. Their gates are not automatically cumulative: identify which procedure owns each material risk and omit overlapping proof.
 
 ## Evidence rules
 
-- Run checks from the correct repository/root/environment.
-- Capture real command names and pass/fail status.
+- Run checks from the correct repository/root/environment, and capture real command names and pass/fail status.
 - If a command fails due to setup, fix safe local drift once before escalating.
 - If a check is skipped, state why and what would be needed to run it.
-- Do not claim success from stale output or the wrong branch.
+- A test that fails after a change or upgrade gets fixed, keeping equal or stronger coverage; skipping or loosening it hides the regression. Change a test only on purpose, and say why.
+- Claim success only from current output on the right branch, read live.
+
+## What deserves a test
+
+A committed test is lasting proof that behavior someone relies on works, or that a real failure can't return. Worth one: behavior a user or caller relies on, a bug that actually happened, money, access and data writes, trust boundaries, and public contracts. Not worth one: wording, markup or snapshots, checks that a file or line exists, that a removed thing stays removed, private structure or call order, and near-duplicate variants. These cost upkeep and CI time while proving nothing a reader cares about; review judges wording.
+
+For harnesses and regression tests, prove the check can fail when practical (write it before the fix, or sabotage the code briefly). A test that cannot fail is decoration.
+
+## Comparing options
+
+When choosing between models, prompts, guidance, tools, or designs, run the same representative tasks through each. Ship the candidate only if its quality is no lower beyond noise; among options of equal quality, the cheaper one wins. Report the result as better, worse, or cheaper at equal quality, and what was compared.
 
 ## Proof states and provenance
 
@@ -54,17 +46,7 @@ When freshness matters, such as reruns, releases, generated artifacts, or anythi
 
 ## Docs-only work
 
-Docs-only changes still need verification:
-
-- file references exist
-- links are plausible and current where checkable
-- examples are syntactically coherent
-- private data is absent
-- root docs and supporting docs do not contradict each other
-
-## Negative checks
-
-For harnesses and regression tests, prove the check can fail when practical. A test that cannot fail is decoration.
+Docs-only changes still need verification: file references and links resolve, examples are coherent, private data is absent, and root and supporting docs don't contradict each other.
 
 ## Bounded completion pass
 

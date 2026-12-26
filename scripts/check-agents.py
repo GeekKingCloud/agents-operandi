@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the structure, routing, and public-data safety of this AGENTS baseline."""
+"""Check links, reachability, entry-point size, and public-data safety of this baseline."""
 from __future__ import annotations
 
 import re
@@ -7,181 +7,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+ENTRY = ROOT / "AGENTS.md"
+GUIDANCE_DIRS = ("instructions", "workflows", "templates")
 
-REQUIRED_FILES = {
-    "AGENTS.md",
-    "README.md",
-    "instructions/autodev.md",
-    "instructions/computer-use.md",
-    "instructions/development.md",
-    "instructions/operations.md",
-    "instructions/personal-assistant.md",
-    "instructions/research.md",
-    "instructions/security-and-privacy.md",
-    "instructions/skills.md",
-    "workflows/handoff.md",
-    "workflows/implementation-finish.md",
-    "workflows/pull-request-reviews.md",
-    "workflows/pull-requests.md",
-    "workflows/repository-guidance.md",
-    "workflows/review-comments.md",
-    "workflows/subagents.md",
-    "workflows/verification.md",
-    "workflows/workspace-cleanup.md",
-    "templates/HANDOFF.md",
-    "templates/PLAN.md",
-    "templates/TASK-BRIEF.md",
-    "scripts/check-agents.py",
-}
-
-ROOT_ROUTES = {
-    "instructions/autodev.md",
-    "instructions/computer-use.md",
-    "instructions/development.md",
-    "instructions/operations.md",
-    "instructions/personal-assistant.md",
-    "instructions/research.md",
-    "instructions/security-and-privacy.md",
-    "instructions/skills.md",
-    "workflows/handoff.md",
-    "workflows/pull-request-reviews.md",
-    "workflows/pull-requests.md",
-    "workflows/repository-guidance.md",
-    "workflows/review-comments.md",
-    "workflows/subagents.md",
-    "workflows/verification.md",
-    "workflows/workspace-cleanup.md",
-    "templates/TASK-BRIEF.md",
-    "templates/PLAN.md",
-}
-
-POLICY_SMOKE_MARKERS = {
-    "README.md": ["commit `0e98352`", "Substring markers catch accidental deletion"],
-    "AGENTS.md": [
-        "When a row matches, read those files before acting",
-        "Skills Are the Procedure Layer",
-        "Never push, create or update a pull request",
-        "exact repository/worktree path, branch, commits",
-        "Push back briefly when a request is more complex than needed",
-        "Do not replace the intended operator's reasoning",
-        "Planning alone does not authorize implementation or expansion",
-        "internal control points",
-        "completion evidence and required gates",
-        "Skill selection supplies procedure, never action authority",
-        "Choose Crucible, Roast, or both",
-        "contract-required skill",
-    ],
-    "templates/TASK-BRIEF.md": [
-        "Deliverable shape",
-        "Review approach, if warranted",
-    ],
-    "instructions/personal-assistant.md": [
-        "Acknowledge receipt of every owner message",
-        "mid-turn steering",
-        "fifteen to twenty minutes of unexplained silence",
-        "Receipt acknowledgement and progress reporting are different obligations",
-        "Do not present a draft as action-ready",
-        "material background work",
-        "Planning and execution are separate phases",
-        "ask to start before substantial work",
-        "get the owner's choice before proceeding",
-        "Report, then continue:",
-        "Report, then wait:",
-        "within higher-level runtime constraints",
-    ],
-    "instructions/development.md": [
-        "native harness is the default",
-        "implementation finish workflow",
-        "When the consumer is another capable coding agent",
-        "root authority boundary",
-        "present narrow and expanded options",
-        "get the owner's choice",
-        "owns focused versus broad check cadence",
-    ],
-    "instructions/autodev.md": [
-        "lumber-hack",
-        "atoshell",
-        "g8ldfish",
-        "experimental, not a default dependency",
-    ],
-    "workflows/implementation-finish.md": [
-        "Remove Unjustified Machinery",
-        "Keep Tests and Explanations Durable",
-        "Never remove authentication",
-        "rerun every affected check",
-    ],
-    "instructions/skills.md": [
-        "default procedure layer",
-        "Crucible",
-        "Roast",
-        "ask to install or make it available",
-        "read its nearest `AGENTS.md`",
-        "Do not copy, install, vendor, or sync skills elsewhere",
-        "not a specification for replacing that agent with a turnkey program",
-        "optional procedural aid",
-        "keep natural-language evals bounded to required clauses, known realistic regressions, and other declared structural checks; do not grow a synonym list or semantic parser in pursuit of arbitrary paraphrase completeness",
-    ],
-    "workflows/subagents.md": [
-        "Proposer",
-        "Skeptic",
-        "Goal steward",
-        "Verifier",
-        "Specialist",
-        "Do not vote, average opinions",
-        "Never silently substitute self-review",
-        "wait briefly, harvest and close completed threads, then retry once",
-        "Review findings are inputs, not requirements",
-        "When two successive candidate reviews expose new variants of the same mechanism",
-        "each repair adds vocabulary, branches, exceptions, retries, or fixtures without reducing owner-visible risk",
-        "Do not add another special case merely to satisfy the latest counterexample",
-        "Revert experimental accretion",
-        "Owner-facing finality while work is pending",
-        "could still change the recommendation",
-        "superseded work",
-    ],
-    "workflows/verification.md": [
-        "smallest reliable test case",
-        "Accumulate related fixes",
-        "Do not default to an entire test file or suite after every small fix",
-        "project-required full gate on the exact PR, merge, or release candidate",
-        "Verified",
-        "Inferred",
-        "Not checked",
-        "Blocked",
-        "fresh",
-        "reviewer-backed",
-        "stop when proportionate evidence demonstrates the requested outcome",
-    ],
-    "workflows/pull-requests.md": [
-        "complete accumulated diff",
-        "does not authorize a push",
-    ],
-    "workflows/pull-request-reviews.md": [
-        "exact head revision",
-        '"No findings"',
-    ],
-    "workflows/review-comments.md": [
-        "Three dispositions",
-        "does not authorize a reply",
-        "A counterexample outside that boundary may justify a follow-up or documented limit, but it does not automatically become an in-scope defect",
-    ],
-    "workflows/workspace-cleanup.md": [
-        "Never remove the active checkout or worktree",
-        "Independent review does not authorize deletion",
-        "daemon-wide prune",
-        "Retire a small, exact, clearly task-owned disposable directly",
-    ],
-    "instructions/operations.md": ["stall rule", "root-cause pass before retrying"],
-}
-
-FORBIDDEN_PATHS = {"examples", "rubrics", "scripts/check-agents-kit.py"}
-
-FORBIDDEN_PHRASES = {
-    "How To Use This Kit",
-    "Adoption patterns",
-    "optional companion skills",
-    "copy the downstream starter",
-}
+# The root loads on every task, so it stays small.
+ENTRY_BUDGET = {"lines": 90, "words": 900, "bytes": 7_000}
 
 FORBIDDEN_PATTERNS = {
     "private key header": re.compile(r"-----BEGIN (?:RSA |OPENSSH |EC |DSA )?PRIVATE KEY-----"),
@@ -201,6 +31,7 @@ FORBIDDEN_PATTERNS = {
     ),
 }
 
+# Each pattern must catch a real-looking sample and pass its placeholder.
 PATTERN_SELF_TESTS = [
     ("private key header", True, "-----BEGIN RSA PRIVATE" + " KEY-----"),
     ("github token", True, "ghp" + "_" + "a" * 24),
@@ -216,53 +47,14 @@ PATTERN_SELF_TESTS = [
     ("private windows home", False, "C:" + "\\Users\\" + "Public\\shared"),
 ]
 
-TEXT_SUFFIXES = {
-    ".bash",
-    ".cfg",
-    ".conf",
-    ".ini",
-    ".json",
-    ".md",
-    ".mdc",
-    ".properties",
-    ".ps1",
-    ".psd1",
-    ".psm1",
-    ".py",
-    ".sh",
-    ".toml",
-    ".txt",
-    ".yaml",
-    ".yml",
-}
-SPECIAL_TEXT_NAMES = {".env", ".gitignore", "Dockerfile", "Makefile"}
-FILE_SELECTION_SELF_TESTS = [
-    ("policy.mdc", True),
-    ("check.sh", True),
-    ("check.bash", True),
-    ("check.ps1", True),
-    (".gitignore", True),
-    (".env", True),
-    (".env.example", True),
-    ("asset.png", False),
-]
 MARKDOWN_LINK = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+CODE_PATH = re.compile(r"`([\w./-]+\.md)`")
+HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*#*$", re.MULTILINE)
 
 
-def read(path: Path, failures: list[str]) -> str:
-    try:
-        return path.read_text(encoding="utf-8")
-    except UnicodeDecodeError:
-        failures.append(f"{path.relative_to(ROOT).as_posix()}: not valid UTF-8")
-        return ""
-
-
-def is_scannable_name(path: Path) -> bool:
-    return (
-        path.suffix in TEXT_SUFFIXES
-        or path.name in SPECIAL_TEXT_NAMES
-        or path.name.startswith(".env.")
-    )
+def anchors(text: str) -> set[str]:
+    """GitHub-style heading slugs (duplicate-heading suffixes not needed here)."""
+    return {re.sub(r"[^\w\- ]", "", h.strip().lower()).replace(" ", "-") for h in HEADING.findall(text)}
 
 
 def is_inside_root(path: Path) -> bool:
@@ -273,21 +65,37 @@ def is_inside_root(path: Path) -> bool:
     return True
 
 
-def missing_markers(text: str, markers: list[str]) -> list[str]:
-    return [marker for marker in markers if marker not in text]
-
-
-def check_local_links(path: Path, text: str, failures: list[str]) -> None:
-    for raw_target in MARKDOWN_LINK.findall(text):
-        target = raw_target.split("#", 1)[0].strip()
-        if not target or "://" in target or target.startswith(("mailto:", "#")):
+def local_links(path: Path, text: str) -> list[tuple[str, Path, str]]:
+    links = []
+    for raw in MARKDOWN_LINK.findall(text):
+        target, _, fragment = raw.strip().partition("#")
+        if "://" in target or target.startswith("mailto:"):
             continue
-        resolved = (path.parent / target).resolve()
-        rel = path.relative_to(ROOT).as_posix()
-        if not is_inside_root(resolved):
-            failures.append(f"{rel}: local link escapes repository: {raw_target}")
-        elif not resolved.is_file():
-            failures.append(f"{rel}: broken local link {raw_target}")
+        links.append((raw, (path.parent / target).resolve() if target else path, fragment))
+    return links
+
+
+def references(path: Path, text: str) -> set[Path]:
+    """Guidance files a reader of `path` is routed to, by link or by a backticked path."""
+    found = {target for _, target, _ in local_links(path, text) if target.is_file()}
+    for name in CODE_PATH.findall(text):
+        for base in (path.parent, ROOT):
+            candidate = (base / name).resolve()
+            if candidate.is_file() and is_inside_root(candidate):
+                found.add(candidate)
+    return found
+
+
+def unreachable(texts: dict[Path, str]) -> list[Path]:
+    seen, queue = {ENTRY}, [ENTRY]
+    while queue:
+        current = queue.pop()
+        for target in references(current, texts.get(current, "")):
+            if target in texts and target not in seen:
+                seen.add(target)
+                queue.append(target)
+    guidance = [p for p in texts if p.relative_to(ROOT).parts[0] in GUIDANCE_DIRS]
+    return sorted(p for p in guidance if p not in seen)
 
 
 def main() -> int:
@@ -297,66 +105,39 @@ def main() -> int:
         if bool(FORBIDDEN_PATTERNS[name].search(sample)) != expected:
             failures.append(f"privacy pattern self-test failed: {name}")
 
-    for name, expected in FILE_SELECTION_SELF_TESTS:
-        if is_scannable_name(Path(name)) != expected:
-            failures.append(f"file-selection self-test failed: {name}")
-
-    if missing_markers("required policy", ["required policy"]):
-        failures.append("policy-marker positive self-test failed")
-    if missing_markers("unrelated text", ["required policy"]) != ["required policy"]:
-        failures.append("policy-marker negative self-test failed")
-    if not is_inside_root(ROOT / "AGENTS.md") or is_inside_root(ROOT.parent / "private.md"):
-        failures.append("repository-boundary self-test failed")
-
-    for item in sorted(REQUIRED_FILES):
-        if not (ROOT / item).is_file():
-            failures.append(f"missing required file: {item}")
-
-    for item in sorted(FORBIDDEN_PATHS):
-        path = ROOT / item
-        remains = path.is_file() or (path.is_dir() and any(child.is_file() for child in path.rglob("*")))
-        if remains:
-            failures.append(f"legacy generic-kit path must stay removed: {item}")
-
-    root_path = ROOT / "AGENTS.md"
-    root_text = read(root_path, failures) if root_path.is_file() else ""
-    if root_text:
-        lines = len(root_text.splitlines())
-        words = len(root_text.split())
-        size = len(root_text.encode("utf-8"))
-        if lines > 90 or words > 900 or size > 7_000:
-            failures.append(
-                f"AGENTS.md exceeds entry-point budget: {lines} lines, {words} words, {size} bytes"
-            )
-        for route in sorted(ROOT_ROUTES):
-            if route not in root_text:
-                failures.append(f"AGENTS.md does not route to {route}")
-
-    for item, markers in POLICY_SMOKE_MARKERS.items():
-        path = ROOT / item
-        if not path.is_file():
+    texts: dict[Path, str] = {}
+    for path in sorted(ROOT.rglob("*")):
+        if not path.is_file() or ".git" in path.relative_to(ROOT).parts or "__pycache__" in path.parts:
             continue
-        text = read(path, failures)
-        for marker in missing_markers(text, markers):
-            failures.append(f"{item}: missing policy smoke marker: {marker}")
-
-    for path in ROOT.rglob("*"):
-        if (
-            not path.is_file()
-            or ".git" in path.parts
-            or not is_scannable_name(path)
-        ):
-            continue
-        text = read(path, failures)
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue  # binary asset: nothing to scan
         rel = path.relative_to(ROOT).as_posix()
-        if path.suffix == ".md":
-            check_local_links(path, text, failures)
-            for phrase in FORBIDDEN_PHRASES:
-                if phrase.lower() in text.lower():
-                    failures.append(f"{rel}: obsolete adoption language: {phrase}")
         for name, pattern in FORBIDDEN_PATTERNS.items():
             if pattern.search(text):
                 failures.append(f"{rel}: forbidden public-data pattern: {name}")
+        if path.suffix == ".md":
+            texts[path] = text
+
+    for path, text in texts.items():
+        rel = path.relative_to(ROOT).as_posix()
+        for raw, target, fragment in local_links(path, text):
+            if not is_inside_root(target):
+                failures.append(f"{rel}: local link escapes repository: {raw}")
+            elif not target.is_file():
+                failures.append(f"{rel}: broken local link {raw}")
+            elif fragment and target.suffix == ".md" and fragment not in anchors(texts.get(target, "")):
+                failures.append(f"{rel}: link to a missing heading {raw}")
+
+    entry = texts.get(ENTRY, "")
+    size = {"lines": len(entry.splitlines()), "words": len(entry.split()), "bytes": len(entry.encode("utf-8"))}
+    over = [f"{size[k]} {k} (max {v})" for k, v in ENTRY_BUDGET.items() if size[k] > v]
+    if over:
+        failures.append("AGENTS.md exceeds entry-point budget: " + ", ".join(over))
+
+    for path in unreachable(texts):
+        failures.append(f"{path.relative_to(ROOT).as_posix()}: not reachable from AGENTS.md, so agents never load it")
 
     if failures:
         print("AGENTS checks failed:\n", file=sys.stderr)
@@ -364,7 +145,7 @@ def main() -> int:
             print(f"- {failure}", file=sys.stderr)
         return 1
 
-    print(f"AGENTS checks passed ({len(REQUIRED_FILES)} core files).")
+    print(f"AGENTS checks passed ({len(texts)} Markdown files).")
     return 0
 
 

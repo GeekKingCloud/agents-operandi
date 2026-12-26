@@ -11,16 +11,16 @@ The root `AGENTS.md` is the small, predictable entry point. It contains the dura
 | `AGENTS.md` | Core preferences, task contract, routing, skill policy, and authority boundary. |
 | `instructions/development.md` | Software work, testing taste, Git practices, and the native-agent default. |
 | `instructions/autodev.md` | Specialized tool selection and comparison for durable coordination. |
-| `instructions/skills.md` | Skill selection-policy questions and authoring skills, prompts, and harnesses. |
+| `instructions/skills.md` | Skill selection policy, and writing skills, prompts, guidance, and harnesses. |
 | `instructions/research.md` | Source hierarchy and evidence-backed synthesis. |
 | `instructions/computer-use.md` | Browser/GUI interaction, shell/filesystem hazards, and media creation/delivery. |
-| `instructions/operations.md` | Automation, services, long-running jobs, and safe repair. |
-| `instructions/personal-assistant.md` | Owner-facing communication and autonomy boundaries. |
-| `instructions/security-and-privacy.md` | Secrets, permissions, publishing, and private data. |
-| `workflows/subagents.md` | Purposeful roles, debate structure, dispatch, and integration. |
+| `instructions/operations.md` | Automation, scheduling, checks and alerts, long-running jobs, and safe repair. |
+| `instructions/personal-assistant.md` | Owner-facing communication, reports, and autonomy boundaries. |
+| `instructions/security-and-privacy.md` | Secrets, permissions, sandboxing, publishing, and private data. |
+| `workflows/subagents.md` | Purposeful roles, dispatch, peer review, and integration. |
 | `workflows/implementation-finish.md` | Proportional cleanup of AI-heavy scaffolding, brittle tests, narration, and residue after behavior works. |
-| `workflows/verification.md` | Checks, proof states, provenance, and evidence boundaries. |
-| `workflows/pull-requests.md` | Pull-request preparation, content, readiness, and publication boundaries. |
+| `workflows/verification.md` | Checks, comparing options, proof states, provenance, and evidence boundaries. |
+| `workflows/pull-requests.md` | Pull-request preparation, content, review requests, and publication boundaries. |
 | `workflows/pull-request-reviews.md` | Evidence-bound review of a pull request or accumulated change set. |
 | `workflows/review-comments.md` | Proportionate handling and disposition of review comments. |
 | `workflows/handoff.md` | Restart-safe state and exact work-location reporting. |
@@ -29,13 +29,14 @@ The root `AGENTS.md` is the small, predictable entry point. It contains the dura
 | `templates/TASK-BRIEF.md` | Durable task control state when a brief helps. |
 | `templates/PLAN.md` | Verification-linked plan for multi-step work. |
 | `templates/HANDOFF.md` | Restart-safe location, state, proof, and next action. |
-| `scripts/check-agents.py` | Structural, reference, and public-repository privacy checks. |
+| `scripts/check-agents.py` | Link, reachability, entry-point size, and public-repository privacy checks. |
 
 This shape follows the useful part of the [AGENTS.md convention](https://agents.md/): a predictable agent entry point with repository-specific guidance. The extra files are an explicit routing system; agents do not automatically load arbitrary linked Markdown, so the root says what to read and when.
 
 ## Design Choices
 
 - Personal preferences beat broad portability. Public visibility lets others borrow ideas, but does not weaken my defaults.
+- Guidance states intent and its reason, so capable agents can apply it to cases it didn't foresee. Absolutes are kept for safety, privacy, permission and approval.
 - The root remains compact. Detailed software, research, computer-use, operational, and assistant preferences live with their owning task type.
 - Skills own specialized reusable procedures and review machinery. Small local workflows own durable personal policies that need more detail than the root should carry; they do not duplicate a skill.
 - Sub-agents need a reason to exist. Roles such as proposer, skeptic, goal steward, verifier, and specialist create useful tension and evidence instead of parallel noise.
@@ -44,13 +45,13 @@ This shape follows the useful part of the [AGENTS.md convention](https://agents.
 
 ## Editing This Repository
 
-Use commit `0e98352`—the original single-file baseline—as a semantic regression oracle, not as a reason to preserve old structure. Any new file must earn its place by owning guidance that is both useful and expensive to load on every task.
+A change refines; it loses nothing useful. Merge a new lesson into the file that already owns its topic, drop what it supersedes, and check every preference, safety and approval rule in the previous version of a touched file (git history) still has a home, unless it is deliberately retired with its reason. Any new file must earn its place by owning guidance that is both useful and expensive to load on every task.
 
-Run the repository checks after changes:
+Run the repository checks after changes (`python` on Windows):
 
-```powershell
-python scripts/check-agents.py
+```sh
+python3 scripts/check-agents.py
 git diff --check
 ```
 
-The checker is a structural and policy smoke guard: it rejects the old generic-kit directories, broken or escaping local links, missing high-value policy markers, and common secret or private-home-path patterns. Substring markers catch accidental deletion, not semantic correctness; a human or Roast review still decides whether the guidance reflects how I work.
+The checker guards what code can judge: local links resolve inside the repository, every guidance file is reachable from `AGENTS.md`, the root stays within its size budget, and no common secret or private-home-path pattern appears. Whether the guidance reflects how I work is a review question, not a wording test.

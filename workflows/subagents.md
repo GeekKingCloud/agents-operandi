@@ -23,11 +23,12 @@ Give every sub-agent:
 - relevant source context and assumptions to verify
 - scope, ownership, files it may edit, and actions it must not take
 - evidence expectations and checks it should run
-- required output shape and completion condition
+- required output shape and its stop point (for example: PR open, reviews requested, checks green, one status line)
+- a short plain name the owner could read on a status display
 
-Do not dispatch vague requests such as “review this” or “help with the repo.” Independence comes from a clear lens and fresh judgment, not missing context.
+Do not dispatch vague requests such as “review this” or “help with the repo.” Independence comes from a clear lens and fresh judgment, not missing context. Examples in a brief become its spec, so use only approved wording for anything the owner will see. Keep briefs lean both ways: pointers rather than pasted transcripts or logs, and a short summary back with details kept in files.
 
-Avoid concurrent edits to the same files unless the workflow explicitly supports reconciliation. Prefer read-only parallel review while one owner integrates, or give workers disjoint file ownership.
+Avoid concurrent edits to the same files unless the workflow explicitly supports reconciliation. Prefer read-only parallel review while one owner integrates, or give workers disjoint file ownership. Run many helpers from a queue with a small number in flight, not all at once.
 
 ## Approval and Required Gates
 
@@ -42,11 +43,11 @@ Route by responsibility and risk, not a fashionable model name:
 - strongest available reasoning/agentic tier for orchestration, architecture, difficult debugging, and final judgment
 - domain-matched worker for a bounded specialist task
 - faster/cheaper worker for mechanical search or transformation when errors are easy to detect
-- strong, preferably independent reviewer for Roast, security, and release gates
+- strong, preferably independent reviewer for Roast, security, and release gates; work produced on a weaker model gets a strong-model review before it ships
 
 Cross-provider routing is also a data-sharing decision. Check privacy and environment policy before sending private code or context to a different provider. If model availability or reviewer independence materially weakens a required gate, report it.
 
-If a lower-cost worker fails twice without producing new evidence, change the model tier, role, brief, or approach instead of repeating the same dispatch.
+If a lower-cost worker fails twice without producing new evidence, change the model tier, role, brief, or approach instead of repeating the same dispatch. Choose between models by [comparing options](verification.md#comparing-options) on representative tasks, not by reputation.
 
 ## Integration
 
@@ -73,13 +74,12 @@ Escalate to the owner only when that reassessment changes behavior, risk, cost, 
 
 When work materially changes category or scope, or moves from one durable stage to a separately authorized next stage, checkpoint the useful state and begin that stage in fresh context. Historical review posture and unspent delegation capacity do not carry forward as requirements.
 
-### Owner-facing finality while work is pending
+## Peer Review
 
-A dispatched reviewer or sub-agent is an unresolved dependency until its result is harvested or deliberately declared non-material. Before sending an owner-facing update, classify each outstanding thread by whether it could still change the recommendation, instructions, affected scope, or safety claim.
+Ask each reviewer in its own request (a separate comment or message naming the exact head or revision), so each reviews independently and in its own time, with no shared phases or dependency on the other. Continue once every reply is back; expiry runs from when the request was sent. Ask in the same step the candidate is ready, then let the reviews arrive rather than polling for them. An approval says what the reviewer checked on that head; a fix agreed as a pre-merge condition belongs in a change request or the approval's text, not a bare approval.
 
-- While any material thread remains, report progress as provisional. Name what is complete and what is still pending, but do not tell the owner to send, run, merge, buy, delete, deploy, or otherwise act on the current draft.
-- Do not emit a polished copy/paste instruction merely to yield the turn while asynchronous work finishes. Wait for the material result, integrate it, verify the resulting recommendation, and then issue one action-ready answer.
-- If new owner steering changes or pauses the task, mark outstanding results from the superseded work as stale on arrival. They may inform later work, but they do not authorize resumption and must not trigger a second final answer for the old scope.
-- A non-material background task may remain only when its possible outcomes cannot alter the owner action. State that boundary explicitly rather than implying every check is complete.
+## Owner-facing finality while work is pending
+
+A dispatched reviewer or sub-agent is an unresolved dependency until its result is harvested or deliberately declared non-material. While it could still change the recommendation, instructions, scope, or safety claim, keep owner updates provisional as in [provisional status](../instructions/personal-assistant.md#provisional-status-and-action-ready-results). A non-material background task may remain only when its possible outcomes cannot alter the owner action; state that boundary explicitly rather than implying every check is complete.
 
 Final reporting should name the purposeful roles used, what they examined, which findings changed the work, and any required lens that was unavailable.

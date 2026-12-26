@@ -1,6 +1,6 @@
 # Workspace Cleanup
 
-Use this full workflow before pausing or finishing when a task created substantial or multiple scratch files, logs, temporary tests or output, processes, servers, watchers, worktrees, containers, networks, caches, downloads, renders, or other local resources, or when ownership, reversibility, or cleanup risk is non-trivial. Retire a small, exact, clearly task-owned disposable directly with a proportionate safety check. This workflow owns non-trivial resource retirement across development, operations, computer use, research, and assistant work. A cleanup request is not blanket deletion authority and does not authorize remote artifact, cache, branch, run, or service mutation.
+Use this full workflow before pausing or finishing when a task created substantial or multiple local resources (scratch files, logs, test output, processes, servers, watchers, worktrees, containers, caches, downloads, renders), or when ownership, reversibility, or cleanup risk is non-trivial, in any kind of work. Retire a small, exact, clearly task-owned disposable directly with a proportionate safety check. A cleanup request is not blanket deletion authority and does not authorize remote artifact, cache, branch, run, or service mutation.
 
 ## Design for retirement
 
@@ -43,4 +43,4 @@ Independent review does not authorize deletion. If the required reviewer is unav
 4. Recheck relevant repository or task state. Run only checks whose environment or evidence the cleanup could have affected; cleanup is not a reason for an unrelated full suite.
 5. Report what was removed, what was retained and why, what could not be verified, and any remaining resource cost or owner action.
 
-Cleanup is complete only when task-owned residue is gone, protected state is usable, the executing agent can still report, and the final handoff names every intentionally retained resource.
+Cleanup is part of the job, not later maintenance. It is complete only when task-owned residue is gone, protected state is usable, the executing agent can still report, and the final handoff names every intentionally retained resource with its owner and release condition. Task copies and just-in-case backups that duplicate what version control or the existing backups already hold are residue, not protection.

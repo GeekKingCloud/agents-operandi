@@ -27,6 +27,11 @@ Use the current granted action set under the [root authority boundary](../AGENTS
 
 Routine local administration and credentialed read-only lookups may be covered by an existing grant; neither privilege nor credential use alone demands renewed permission. Confirm that the grant covers the exact target and effects. New data exposure, production impact, account/security changes, destructive actions, cost, and public sends require approval when not already covered. Preserve explicit stop/approval gates and the [destructive-cleanup controls](../workflows/workspace-cleanup.md); a broad cleanup request is not blanket deletion authority.
 
+## Accounts and Sandboxing
+
+- Keep secrets out of code; make providers and accounts configurable and migratable. Give bots scoped, revocable app tokens rather than broad access to a person's own accounts.
+- Sandbox where it earns its keep: code or content from outside authors, imported packages, and untrusted input. First-party code from the owner or their own agents runs normally when the host is already an isolated environment; sandboxing everything adds friction without reducing real risk.
+
 ## Public Artifacts and Fixtures
 
 Use synthetic data for fixtures and demonstrations. Example domains, fake IDs, and placeholders should be obviously fake. Public working-preference repositories may describe personal taste, but must not contain private memory, host-specific secrets, session histories, or identifying operational data.
