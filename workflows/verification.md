@@ -24,7 +24,7 @@ Selected workflows may offer alternative ways to establish the same claim. Their
 
 ## What deserves a test
 
-A committed test is lasting proof that behavior someone relies on works, or that a real failure can't return. Worth one: behavior a user or caller relies on, a bug that actually happened, money, access and data writes, trust boundaries, and public contracts. Not worth one: wording, markup or snapshots, checks that a file or line exists, that a removed thing stays removed, private structure or call order, and near-duplicate variants. These cost upkeep and CI time while proving nothing a reader cares about; review judges wording.
+A committed test is lasting proof that behavior someone relies on works, or that a real failure can't return. Worth one: behavior a user or caller relies on, a bug that actually happened, writes touching money, access, or data, trust boundaries, and public contracts. Not worth one: wording, markup, or snapshots, checks that a file or line exists, that a removed thing stays removed, private structure or call order, and near-duplicate variants. These cost upkeep and CI time while proving nothing a reader cares about; review judges wording.
 
 For harnesses and regression tests, prove the check can fail when practical (write it before the fix, or sabotage the code briefly). A test that cannot fail is decoration.
 

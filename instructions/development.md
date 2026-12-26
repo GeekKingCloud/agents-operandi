@@ -26,7 +26,7 @@ Use this file for implementation, debugging, refactoring, tests, repository main
 
 ## Finish the Implementation
 
-After the requested behavior works and before final verification or commit, review the task diff and directly affected flow for unnecessary scaffolding, speculative flexibility, brittle tests, narration, and residue, preserving behavior, trust boundaries, durable coverage, and supported compatibility; this is not permission for a broad refactor. One deliberate diff review can finish a small change; the [implementation finish workflow](../workflows/implementation-finish.md) owns substantial implementation or concrete residue. Retire small, exact, clearly task-owned debris directly; use the [workspace cleanup workflow](../workflows/workspace-cleanup.md) for substantial or multiple resources, or non-trivial ownership, reversibility, or risk.
+After the requested behavior works and before final verification or commit, review the task diff and directly affected flow for unnecessary scaffolding, speculative flexibility, brittle tests, narration, and residue, preserving behavior, trust boundaries, durable coverage, and supported compatibility; this is not permission for a broad refactor. One deliberate diff review can finish a small change; load the [implementation finish workflow](../workflows/implementation-finish.md) for substantial implementation or concrete residue. Retire small, exact, clearly task-owned debris directly; use the [workspace cleanup workflow](../workflows/workspace-cleanup.md) for substantial or multiple resources, or non-trivial ownership, reversibility, or risk.
 
 ## Tests and Verification
 
@@ -34,9 +34,9 @@ When expected behavior is clear, prefer a concrete failing test or reproduction 
 
 Match proof to the changed behavior and preserve repository-required gates. The [verification workflow](../workflows/verification.md) owns focused versus broad check cadence, exact-candidate proof, and evidence invalidation; do not add a second cadence here.
 
-If no formal test harness exists, use the closest real proof: typecheck, lint, build, smoke command, fixture, snapshot inspection, dry-run, or source-backed manual verification. Do not change a test merely to make it pass, and do not contort production behavior around a bad assertion. A test that fails after a change or upgrade is fixed with equal or stronger coverage, not skipped.
+If no formal test harness exists, use the closest real proof: typecheck, lint, build, smoke command, fixture, snapshot inspection, dry-run, or source-backed manual verification. Do not change a test merely to make it pass, and do not contort production behavior around a bad assertion.
 
-Commit durable tests when they protect an observable contract, regression, edge case, security boundary, or workflow expectation that could plausibly break again; a small, low-impact fix can rest on the existing suite plus evidence in the PR. Do not promote every temporary probe into permanent test scaffolding. That workflow owns [what deserves a test](../workflows/verification.md#what-deserves-a-test), proof states, provenance, and final claims.
+Commit durable tests when they protect an observable contract, regression, edge case, security boundary, or workflow expectation that could plausibly break again. A small, low-impact fix, even of a real bug, can rest on the existing suite plus evidence in the PR; say so. Do not promote every temporary probe into permanent test scaffolding. The verification workflow owns [what deserves a test](../workflows/verification.md#what-deserves-a-test), proof states, provenance, and final claims.
 
 ## Git and Work Location
 
@@ -51,7 +51,7 @@ Commit durable tests when they protect an observable contract, regression, edge 
 
 Keep each local commit semantically atomic: one cohesive purpose, with its directly required tests, documentation, configuration, migrations, or generated artifacts and no unrelated cleanup, so it can be reviewed and reverted alone. Do not manufacture micro-commits or deliberately broken intermediate states; when an ordered stack is clearer or required, make its dependencies explicit and keep the delivered stack coherent. A commit boundary doesn't call for a push or a broad verification run, and Git reversibility is not a substitute for the owning rollback workflow.
 
-Once the task authorizes remote work on the branch, accumulate related commits and push them together at an integration, review, or delivery checkpoint rather than spending CI on each intermediate state. Push sooner when remote continuity matters: before a foreseeable interruption or handoff, a user-requested stop or task switch, a blocking state, approaching session, context, or usage limits, another credible risk of losing the checkout, or a concrete collaboration, review, dependency, or backup need. Report the exact pushed state and pending checks; a safety checkpoint is not a readiness claim.
+Once the task explicitly authorizes remote work on the branch, accumulate related commits and push them together at an integration, review, or delivery checkpoint rather than spending CI on each intermediate state. Push sooner when remote continuity matters: before a foreseeable interruption or handoff, a user-requested stop or task switch, a blocking state, approaching session, context, or usage limits, another credible risk of losing the checkout, or a concrete collaboration, review, dependency, or backup need. Report the exact pushed state and pending checks; a safety checkpoint is not a readiness claim.
 
 Without current remote authorization, commit locally and hand off the exact path, branch, and hashes instead. This cadence never creates publication permission by itself.
 

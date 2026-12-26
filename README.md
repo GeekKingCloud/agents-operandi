@@ -27,7 +27,7 @@ The root `AGENTS.md` is the small, predictable entry point. It contains the dura
 | `workflows/workspace-cleanup.md` | Safe retirement of task-created files, processes, worktrees, containers, and other resources. |
 | `workflows/repository-guidance.md` | Ownership split for `AGENTS.md`, `CONTEXT.md`, `STYLE.md`, and related files. |
 | `templates/TASK-BRIEF.md` | Durable task control state when a brief helps. |
-| `templates/PLAN.md` | Verification-linked plan for multi-step work. |
+| `templates/PLAN.md` | Verification-linked plan, for work that needs a durable plan. |
 | `templates/HANDOFF.md` | Restart-safe location, state, proof, and next action. |
 | `scripts/check-agents.py` | Link, reachability, entry-point size, and public-repository privacy checks. |
 
@@ -36,7 +36,7 @@ This shape follows the useful part of the [AGENTS.md convention](https://agents.
 ## Design Choices
 
 - Personal preferences beat broad portability. Public visibility lets others borrow ideas, but does not weaken my defaults.
-- Guidance states intent and its reason, so capable agents can apply it to cases it didn't foresee. Absolutes are kept for safety, privacy, permission and approval.
+- Guidance states intent and its reason, so capable agents can apply it to cases it didn't foresee. Absolutes are kept for safety, privacy, permission, and approval.
 - The root remains compact. Detailed software, research, computer-use, operational, and assistant preferences live with their owning task type.
 - Skills own specialized reusable procedures and review machinery. Small local workflows own durable personal policies that need more detail than the root should carry; they do not duplicate a skill.
 - Sub-agents need a reason to exist. Roles such as proposer, skeptic, goal steward, verifier, and specialist create useful tension and evidence instead of parallel noise.
@@ -45,7 +45,7 @@ This shape follows the useful part of the [AGENTS.md convention](https://agents.
 
 ## Editing This Repository
 
-A change refines; it loses nothing useful. Merge a new lesson into the file that already owns its topic, drop what it supersedes, and check every preference, safety and approval rule in the previous version of a touched file (git history) still has a home, unless it is deliberately retired with its reason. Any new file must earn its place by owning guidance that is both useful and expensive to load on every task.
+A change refines; it loses nothing useful. Merge a new lesson into the file that already owns its topic, drop what it supersedes, and check every preference, safety, and approval rule in the previous version of a touched file (git history) still has a home, unless it is deliberately retired with its reason. Any new file must earn its place by owning guidance that is both useful and expensive to load on every task.
 
 Run the repository checks after changes (`python` on Windows):
 

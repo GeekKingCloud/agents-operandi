@@ -12,6 +12,7 @@ GUIDANCE_DIRS = ("instructions", "workflows", "templates")
 
 # The root loads on every task, so it stays small.
 ENTRY_BUDGET = {"lines": 90, "words": 900, "bytes": 7_000}
+BINARY_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".pdf"}
 
 FORBIDDEN_PATTERNS = {
     "private key header": re.compile(r"-----BEGIN (?:RSA |OPENSSH |EC |DSA )?PRIVATE KEY-----"),
@@ -109,11 +110,14 @@ def main() -> int:
     for path in sorted(ROOT.rglob("*")):
         if not path.is_file() or ".git" in path.relative_to(ROOT).parts or "__pycache__" in path.parts:
             continue
+        rel = path.relative_to(ROOT).as_posix()
+        if path.suffix.lower() in BINARY_SUFFIXES:
+            continue
         try:
             text = path.read_text(encoding="utf-8")
         except UnicodeDecodeError:
-            continue  # binary asset: nothing to scan
-        rel = path.relative_to(ROOT).as_posix()
+            failures.append(f"{rel}: not valid UTF-8, so the privacy scan cannot read it")
+            continue
         for name, pattern in FORBIDDEN_PATTERNS.items():
             if pattern.search(text):
                 failures.append(f"{rel}: forbidden public-data pattern: {name}")
