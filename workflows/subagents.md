@@ -12,7 +12,7 @@ Give every sub-agent its role and concrete question; the exact repository, workt
 
 Avoid concurrent edits to the same files: prefer read-only parallel review while one owner integrates, or disjoint file ownership. Run many helpers from a queue with a few in flight.
 
-Follow the environment's policy for sub-agent approval. When the user, task, or a selected skill requires reviewer coverage, it is a hard gate: if it becomes unavailable, ask whether to wait, abort, or continue in an explicitly degraded mode, and never silently substitute self-review at normal confidence.
+Follow the environment's policy for sub-agent approval; where approval is required and not yet granted, ask before relying on delegated work. When the user, task, or a selected skill requires reviewer coverage, it is a hard gate: if it becomes unavailable, ask whether to wait, abort, or continue in an explicitly degraded mode, and never silently substitute self-review at normal confidence.
 
 ## Model routing
 
