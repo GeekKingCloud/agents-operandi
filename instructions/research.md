@@ -2,49 +2,16 @@
 
 Use this file for web research, source triage, trend analysis, claim checking, and signal-vs-noise summaries.
 
-## Source hierarchy
+## Sources
 
-Prefer primary sources:
+Prefer primary sources: official docs, specs, release notes, repositories, and issue or PR discussions; then direct demos, papers, talks, package metadata, and commit history; then reputable secondary analysis. Social posts and screenshots are leads, not proof. Verify current facts with tools when possible.
 
-1. official docs, specs, release notes, repositories, issue/PR discussions
-2. direct demos, papers, talks, transcripts, package metadata, commit history
-3. reputable secondary analysis
-4. social posts and screenshots
+## Method
 
-Treat social posts as leads, not proof. Verify current facts with tools when possible.
+Start from the user's question and the decision it serves. Collect enough sources to cover the main claims, separate facts, claims, opinions, and unknowns, and check whether linked media, threads, or artifacts change the reading. Synthesize the practical implication rather than dumping notes.
 
-## Research loop
+Fit the output to the decision and medium: a signal table (item, verdict, evidence, practical implication) for mixed-quality material, a short ranked list or prose in chat, with evidence and uncertainty visible either way. Useful verdicts: actually useful, maybe useful, mostly vibes, unsupported or wrong, needs testing.
 
-1. Capture the user's question and decision need.
-2. Collect enough sources to cover the main claims.
-3. Separate facts, claims, opinions, and unknowns.
-4. Check whether linked media, threads, or referenced artifacts change the interpretation.
-5. Synthesize the practical implication instead of dumping raw notes.
+Raw transcripts are rarely the deliverable: transcribe only when it changes the answer, keep transcripts temporary unless asked, quote short excerpts, and note when media was inaccessible or captions may be unreliable.
 
-## Output shape
-
-Choose the output shape for the user's decision and medium. For mixed-quality material, a signal table can help; a short ranked list or concise prose may work better in chat. Keep the evidence and uncertainty visible whichever form you choose:
-
-| Item | Verdict | Evidence | Practical implication |
-| --- | --- | --- | --- |
-
-Useful verdicts:
-
-- Actually useful
-- Maybe useful
-- Mostly vibes
-- Unsupported or wrong
-- Needs testing
-
-## Media and transcripts
-
-Videos and long threads can be useful, but raw transcripts are rarely the deliverable.
-
-- Transcribe only when it changes the answer.
-- Keep raw transcripts as temporary artifacts unless asked to preserve them.
-- Quote short relevant excerpts, not walls of text.
-- Note when media was inaccessible or auto-generated captions may be unreliable.
-
-## Honesty
-
-Do not claim a source says something you did not verify. If research is inconclusive, say what remains uncertain and what source would settle it.
+Never claim a source says something you didn't verify. If research is inconclusive, say what remains uncertain and what source would settle it.

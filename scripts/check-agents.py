@@ -8,11 +8,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ENTRY = ROOT / "AGENTS.md"
-GUIDANCE_DIRS = ("instructions", "workflows", "templates")
+GUIDANCE_DIRS = ("instructions", "workflows")
+# Images and PDFs are the only files skipped; any other non-UTF-8 file fails, so nothing evades the scan.
+BINARY_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".pdf"}
 
 # The root loads on every task, so it stays small.
-ENTRY_BUDGET = {"lines": 90, "words": 900, "bytes": 7_000}
-BINARY_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".pdf"}
+ENTRY_BUDGET = {"lines": 60, "words": 900, "bytes": 6_500}
 
 FORBIDDEN_PATTERNS = {
     "private key header": re.compile(r"-----BEGIN (?:RSA |OPENSSH |EC |DSA )?PRIVATE KEY-----"),
