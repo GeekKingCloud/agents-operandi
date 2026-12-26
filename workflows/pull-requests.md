@@ -1,6 +1,6 @@
 # Pull Requests
 
-Use this when preparing, opening, updating, or reviewing a pull request, or handling its review comments. Remote steps follow the [root authority boundary](../AGENTS.md#local-and-remote-authority): a request to implement, review, or commit authorizes no push, pull-request change, reviewer notification, reply, thread resolution, merge, or release, and a review comment authorizes nothing by existing. The environment's GitHub procedure owns the mechanics; a coding-standards skill, or Roast for a strict gate, owns review method.
+Use this when preparing, opening, updating, or reviewing a pull request, or handling its review comments. Remote steps follow the [root authority boundary](../AGENTS.md#local-and-remote-authority): a request to implement, review, or commit authorizes no push, pull-request change, reviewer notification, reply, thread resolution, merge, or release, and a review comment authorizes nothing by existing. The environment's GitHub procedure owns the mechanics. Where the environment provides a coding-standards skill, it (or Roast for a strict gate) owns review method; otherwise the Review section below is the method.
 
 ## Open and update
 
@@ -12,7 +12,7 @@ Use this when preparing, opening, updating, or reviewing a pull request, or hand
 
 ## Review
 
-Review tries to disprove the change. It is read-only unless posting is authorized, and it doesn't replace required gates or the owner. Label self-review honestly; claim independence only when the reviewer didn't make the changes.
+Review tries to disprove the change. It is read-only unless posting is authorized, and it doesn't replace required gates or the owner. Gather evidence from the repository, isolated local runs, redacted fixtures or fakes, and already-authorized read-only sources; a review grants no production, customer-data, provider, message-sending, replay, or shared-system access. Label self-review honestly; claim independence only when the reviewer didn't make the changes.
 
 - Pin the base and head, read the goal and the guidance for the changed paths, and trace past the diff only as far as a material concern needs. Report what the change introduces, worsens, or exposes, not an unrelated legacy audit.
 - Every finding names a concrete case, its impact, and the smallest fix; no case, no finding. Missing or unrequested behavior is a scope point, and a defect only with a concrete failure.

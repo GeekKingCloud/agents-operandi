@@ -22,6 +22,7 @@ Use the current granted action set under the [root authority boundary](../AGENTS
 - purchasing services or incurring unusual cost
 - deleting data or running destructive commands
 - changing production permissions, firewall rules, OAuth scopes, or deploy keys
+- exposing private data to a new person, service, or provider, or any other action with production impact or an effect that would surprise the owner
 
 Routine local administration and credentialed read-only lookups may be covered by an existing grant; privilege or credential use alone doesn't demand renewed permission. Confirm the grant covers the exact target and effects. Preserve explicit stop and approval gates; a broad cleanup request is not blanket deletion authority.
 
